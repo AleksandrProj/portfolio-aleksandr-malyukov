@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleksandr Malyukov — Python & AI Developer</title>
+<meta name="description" content="Lead Python Developer with 15+ years in software engineering. Django, FastAPI, Elasticsearch, high-load data pipelines and AI-assisted development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14;--bg2:#0d1322;--card:#111a2e;--line:#1f2b45;
+  --text:#e6ecf7;--muted:#8b9ab8;
+  --py-blue:#3b82f6;--py-yellow:#facc15;--ai:#a78bfa;--ok:#34d399;
+  --grad:linear-gradient(120deg,#3b82f6,#a78bfa 55%,#facc15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(12px);background:rgba(7,11,20,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:18px}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+@media(max-width:720px){.links{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:100px 0 60px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.me{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.avatar{position:relative;width:132px;height:132px;flex:none;border-radius:50%;padding:4px;isolation:isolate}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#3b82f6,#a78bfa,#facc15,#3b82f6);animation:spin 6s linear infinite;z-index:-1}
+.avatar::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(rgba(167,139,250,.45),transparent 70%);z-index:-2;animation:breathe 4s ease-in-out infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg);transition:transform .4s}
+.avatar:hover img{transform:scale(1.05)}
+.avatar .py{position:absolute;right:-4px;bottom:6px;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:19px;animation:float 3s ease-in-out infinite}
+@media(max-width:480px){.me{flex-direction:column;align-items:flex-start}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);background:rgba(17,26,46,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:20px 0 14px;font-weight:800;letter-spacing:-.02em}
+.role{font-size:clamp(18px,2.4vw,24px);color:var(--muted);min-height:1.6em}
+.role b{color:var(--text);font-weight:600}
+.caret{display:inline-block;width:2px;height:1em;background:var(--py-yellow);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin:20px 0 30px;color:var(--muted);max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:.2s}
+.btn.primary{background:var(--grad);color:#0b0f1a}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(167,139,250,.35)}
+.btn.ghost{border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ai)}
+
+/* terminal */
+.term{background:rgba(13,19,34,.92);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ef4444}
+.term-bar i:nth-child(2){background:#f59e0b}.term-bar i:nth-child(3){background:#22c55e}
+.term-bar span{margin-left:auto;font-size:12px;color:var(--muted)}
+#code{padding:18px;font-size:13px;line-height:1.7;min-height:330px;white-space:pre-wrap}
+.k{color:#c084fc}.f{color:#60a5fa}.s{color:#86efac}.c{color:#64748b}.n{color:#fbbf24}
+
+/* sections */
+section{padding:100px 0}
+.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--ai);margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;margin-bottom:40px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 20px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto -40% -60% auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(var(--ai),transparent 70%);opacity:.15}
+.stat .num{font-size:40px;font-weight:800}
+.stat p{color:var(--muted);font-size:14px}
+
+/* pipeline */
+.pipe-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.pipe-card svg{width:100%;height:auto;display:block}
+.node rect{fill:#0d1322;stroke:var(--line);stroke-width:1.5}
+.node text{fill:var(--text);font:600 13px Inter;text-anchor:middle}
+.node .sub{fill:var(--muted);font:400 11px "JetBrains Mono"}
+.edge{stroke:#2a3a5c;stroke-width:2;fill:none}
+.flow{stroke-width:2.5;fill:none;stroke-dasharray:6 14;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.node.glow rect{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{stroke:var(--ai);filter:drop-shadow(0 0 8px rgba(167,139,250,.6))}}
+.pipe-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pipe-scroll svg{min-width:880px}
+.pipe-scroll::-webkit-scrollbar{height:6px}.pipe-scroll::-webkit-scrollbar-thumb{background:#2c3b5e;border-radius:3px}.pipe-scroll{scrollbar-color:#2c3b5e transparent;scrollbar-width:thin}
+.edges path{fill:none;stroke:#4a5b85;stroke-width:2;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+.cluster{fill:rgba(59,130,246,.03);stroke:#2c3b5e;stroke-width:1.5;stroke-dasharray:8 6}
+.lbl{fill:var(--muted);font:500 11px "JetBrains Mono"}
+.node.client rect{stroke:#3b82f6}
+.node.svc rect{fill:#121c33;stroke:#4c3d8f}
+.node.bus rect{fill:#1a1630;stroke:#a78bfa}
+.node.java rect{stroke:#f59e0b;stroke-dasharray:5 4}
+.node.db rect{fill:#0f1a2a;stroke:#1f6f5c}
+.node.ext rect,.node.obs rect{stroke:#64748b;stroke-dasharray:5 4}
+.node{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.node:hover{transform:scale(1.04)}
+.node:hover rect{stroke:var(--py-yellow)}
+.pipe-cap{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:14px}
+.pipe-cap b{color:var(--text)}
+
+/* AI */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:900px){.ai-grid{grid-template-columns:1fr}}
+.orbit{position:relative;aspect-ratio:1;max-width:420px;margin:auto;width:100%}
+.orbit .core{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c4b5fd,#6d28d9 60%,#1e1b4b);box-shadow:0 0 60px rgba(167,139,250,.6);display:grid;place-items:center;font:800 22px Inter;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06);box-shadow:0 0 90px rgba(167,139,250,.85)}}
+.ring{position:absolute;border:1px dashed #2f3d5e;border-radius:50%;animation:spin linear infinite}
+.ring.r1{inset:18%;animation-duration:18s}.ring.r2{inset:2%;animation-duration:30s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;white-space:nowrap;transform:translate(-50%,-50%)}
+.ring .chip{animation:spin linear infinite reverse}
+.ring.r1 .chip{animation-duration:18s}.ring.r2 .chip{animation-duration:30s;animation-direction:normal}
+.ai-list{display:grid;gap:14px}
+.ai-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.25s}
+.ai-item:hover{border-color:var(--ai);transform:translateX(6px)}
+.ai-item h3{font-size:16px;margin-bottom:4px}
+.ai-item p{color:var(--muted);font-size:14px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s;position:relative;overflow:hidden}
+.skill::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.3s;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;border-radius:16px}
+.skill:hover::before{opacity:1}
+.skill:hover{transform:translateY(-4px)}
+.skill h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skill h3 span{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:6px;background:#0d1322;border:1px solid var(--line);color:#c7d2e8}
+
+.marquees{display:grid;gap:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{overflow:hidden}
+.mq-track{display:flex;gap:14px;width:max-content;animation:mq var(--dur,60s) linear infinite}
+.mq.rev .mq-track{animation-direction:reverse}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tech{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:nowrap;font-weight:600;font-size:15px;transition:border-color .25s,transform .25s}
+.tech:hover{border-color:var(--ai);transform:translateY(-3px)}
+.tech .ic{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#0b1120}
+.tech img{width:24px;height:24px}
+.tech img.inv{filter:invert(1)}
+.tech img.lift{filter:brightness(2.2) saturate(1.3)}
+.tech .mk{width:24px;height:24px;background:var(--c);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+.tech small{display:block;font:400 11px "JetBrains Mono";color:var(--muted)}
+.also{margin-top:34px;color:var(--muted);font-size:14px;text-align:center}
+.also span{color:var(--ai)}
+.gh{display:inline-flex;align-items:center;gap:8px}
+.gh svg{width:18px;height:18px;fill:currentColor}
+
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--py-blue),var(--ai),var(--py-yellow))}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;left:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ai)}
+.job .when{font-size:13px;color:var(--ai)}
+.job h3{font-size:20px;margin:2px 0}
+.job .co{color:var(--muted);font-size:14px;margin-bottom:10px}
+.job ul{list-style:none;display:grid;gap:6px;margin-bottom:10px}
+.job li{position:relative;padding-left:18px;color:#c7d2e8;font-size:15px}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--py-yellow)}
+.job li b{color:var(--ok);font-weight:600}
+
+/* contact */
+#contact{text-align:center}
+.contact-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:60px 24px;position:relative;overflow:hidden}
+.contact-box::before{content:"";position:absolute;width:600px;height:600px;left:50%;top:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent,rgba(167,139,250,.25),transparent 30%);animation:spin 8s linear infinite}
+.contact-box>*{position:relative}
+.contact-box p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.contact-box .btns{justify-content:center}
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#hero" class="logo mono"><span class="grad">&lt;AM/&gt;</span></a>
+  <div class="links"><a href="#about">About</a><a href="#arch">Architecture</a><a href="#ai">AI</a><a href="#skills">Skills</a><a href="#exp">Experience</a><a href="#contact">Contact</a><a class="gh" href="https://github.com/AleksandrProj" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</div></nav>
+
+<header id="hero">
+  <canvas id="net"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="me">
+        <div class="avatar"><img src="img/avatar.jpg" alt="Aleksandr Malyukov" width="280" height="280"><span class="py" aria-hidden="true">🐍</span></div>
+        <span class="badge"><span class="dot"></span>Open to remote &amp; relocation · Cyprus</span>
+      </div>
+      <h1>Aleksandr<br><span class="grad">Malyukov</span></h1>
+      <div class="role mono"><b id="typed"></b><span class="caret"></span></div>
+      <p class="lead">15+ years in software engineering, 5+ years building Python backends. I design high-load platforms, data pipelines processing millions of records per day, and ship faster with AI-assisted development.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#exp">View experience</a>
+        <a class="btn ghost gh" href="https://github.com/AleksandrProj" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span class="mono">pipeline.py</span></div>
+      <div id="code" class="mono"></div>
+    </div>
+  </div>
+</header>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow mono">// impact</div>
+  <h2 class="reveal">Numbers that <span class="grad">ship to production</span></h2>
+  <div class="stats">
+    <div class="stat reveal"><div class="num grad" data-to="15" data-suf="+">0</div><p>years in software &amp; web development</p></div>
+    <div class="stat reveal"><div class="num grad" data-to="1.5" data-suf="M">0</div><p>records collected &amp; processed per day</p></div>
+    <div class="stat reveal"><div class="num grad" data-to="98" data-suf="%">0</div><p>faster critical API: 60s → 1s</p></div>
+    <div class="stat reveal"><div class="num grad" data-to="15" data-pre="7→">0</div><p>Python team grown, 100+ interviews held</p></div>
+  </div>
+</div></section>
+
+<section id="arch" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow mono">// architecture</div>
+  <h2 class="reveal" style="margin-bottom:14px">Platform I architected: <span class="grad">travel-industry backend</span></h2>
+  <p class="reveal" style="color:var(--muted);max-width:720px;margin-bottom:34px">Microservice platform designed from scratch. Three travel services went live in one year on a shared core, with sync gRPC calls, async event-driven processing and full observability.</p>
+  <div class="pipe-card reveal">
+    <div class="pipe-scroll">
+    <svg viewBox="0 0 1100 590" role="img" aria-label="Travel platform architecture: clients, API gateway, four Python services with gRPC, supplier APIs, RabbitMQ and Kafka event bus, Celery workers, search indexer, Java services, analytics consumers, PostgreSQL, Elasticsearch, Redis, ClickHouse, observability, all on Kubernetes">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".6" stop-color="#a78bfa"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+        <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".6" stop-color="#a78bfa"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+      </defs>
+
+      <!-- kubernetes cluster -->
+      <rect class="cluster" x="40" y="172" width="865" height="402" rx="18"/>
+      <text class="lbl" x="60" y="562">☸ Kubernetes cluster · Docker · CI/CD (GitLab) · Nginx · Uvicorn/Gunicorn · load-tested with Locust</text>
+
+      <!-- edges -->
+      <g class="edges">
+        <path d="M260 68 V100"/><path d="M470 68 V100"/><path d="M680 68 V100"/>
+        <path d="M150 152 V190"/><path d="M365 152 V190"/><path d="M580 152 V190"/><path d="M795 152 V190"/>
+        <path d="M240 220 H275"/><path d="M455 220 H490"/><path d="M670 220 H705"/>
+        <path d="M885 220 H935"/>
+        <path d="M150 250 V290"/><path d="M365 250 V290"/><path d="M580 250 V290"/><path d="M795 250 V290"/>
+        <path d="M150 342 V380"/><path d="M365 342 V380"/><path d="M580 342 V380"/><path d="M795 342 V380"/>
+        <path d="M150 440 V475"/><path d="M365 440 V475"/><path d="M795 440 V475"/>
+        <path d="M240 425 H258 V458 H470 V505 H490"/>
+      </g>
+      <path class="edge" stroke-dasharray="4 6" d="M905 365 H935"/>
+      <text class="lbl" x="257" y="212" text-anchor="middle">gRPC</text>
+      <text class="lbl" x="472" y="212" text-anchor="middle">gRPC</text>
+      <text class="lbl" x="687" y="212" text-anchor="middle">gRPC</text>
+
+      <!-- packets (drawn under nodes, so they "pass through" services) -->
+      <circle r="4.5" fill="#60a5fa"><animateMotion dur="4.2s" repeatCount="indefinite" path="M260 68 V126 H365 V505"/></circle>
+      <circle r="4.5" fill="#facc15"><animateMotion dur="4.8s" begin="1s" repeatCount="indefinite" path="M470 68 V126 H580 V410"/></circle>
+      <circle r="4.5" fill="#a78bfa"><animateMotion dur="5s" begin=".5s" repeatCount="indefinite" path="M680 68 V126 H795 V505"/></circle>
+      <circle r="4.5" fill="#34d399"><animateMotion dur="3.6s" begin="2s" repeatCount="indefinite" path="M150 152 V505"/></circle>
+      <circle r="4" fill="#facc15"><animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="M885 220 H1010"/></circle>
+      <circle r="4" fill="#60a5fa"><animateMotion dur="3s" begin="1.4s" repeatCount="indefinite" path="M240 425 H258 V458 H470 V505 H490"/></circle>
+
+      <!-- clients -->
+      <g class="node client"><rect x="180" y="20" width="160" height="48" rx="24"/><text x="260" y="49">🌐 Web app</text></g>
+      <g class="node client"><rect x="390" y="20" width="160" height="48" rx="24"/><text x="470" y="49">📱 Mobile</text></g>
+      <g class="node client"><rect x="600" y="20" width="160" height="48" rx="24"/><text x="680" y="49">🤝 B2B partners</text></g>
+
+      <!-- gateway -->
+      <g class="node glow"><rect x="60" y="100" width="825" height="52" rx="12"/><text x="472" y="122">API Gateway</text><text class="sub" x="472" y="140">REST · OpenAPI · OAuth2 / JWT · TLS · rate limiting</text></g>
+
+      <!-- services -->
+      <g class="node svc"><rect x="60" y="190" width="180" height="60" rx="12"/><text x="150" y="216">Core platform</text><text class="sub" x="150" y="235">Django · DRF</text></g>
+      <g class="node svc glow"><rect x="275" y="190" width="180" height="60" rx="12"/><text x="365" y="216">Travel service #1</text><text class="sub" x="365" y="235">FastAPI · search</text></g>
+      <g class="node svc"><rect x="490" y="190" width="180" height="60" rx="12"/><text x="580" y="216">Travel service #2</text><text class="sub" x="580" y="235">Django · booking</text></g>
+      <g class="node svc glow"><rect x="705" y="190" width="180" height="60" rx="12"/><text x="795" y="216">Travel service #3</text><text class="sub" x="795" y="235">FastAPI · asyncio</text></g>
+
+      <!-- external -->
+      <g class="node ext"><rect x="935" y="190" width="150" height="60" rx="12"/><text x="1010" y="216">Supplier APIs</text><text class="sub" x="1010" y="235">3rd-party integrations</text></g>
+
+      <!-- event bus -->
+      <g class="node bus"><rect x="60" y="290" width="825" height="52" rx="12"/><text x="472" y="312">Event bus</text><text class="sub" x="472" y="330">RabbitMQ — tasks &amp; Python ↔ Java · Kafka — event stream</text></g>
+
+      <!-- consumers -->
+      <g class="node"><rect x="60" y="380" width="180" height="60" rx="12"/><text x="150" y="406">Celery workers</text><text class="sub" x="150" y="425">async jobs · retries</text></g>
+      <g class="node"><rect x="275" y="380" width="180" height="60" rx="12"/><text x="365" y="406">Search indexer</text><text class="sub" x="365" y="425">near-real-time sync</text></g>
+      <g class="node java"><rect x="490" y="380" width="180" height="60" rx="12"/><text x="580" y="406">Java services</text><text class="sub" x="580" y="425">cross-stack via AMQP</text></g>
+      <g class="node"><rect x="705" y="380" width="180" height="60" rx="12"/><text x="795" y="406">Analytics consumers</text><text class="sub" x="795" y="425">Kafka → OLAP</text></g>
+
+      <!-- data -->
+      <g class="node db"><rect x="60" y="475" width="180" height="60" rx="12"/><text x="150" y="501">PostgreSQL</text><text class="sub" x="150" y="520">OLTP · SQLAlchemy/ORM</text></g>
+      <g class="node db"><rect x="275" y="475" width="180" height="60" rx="12"/><text x="365" y="501">Elasticsearch</text><text class="sub" x="365" y="520">full-text · filters</text></g>
+      <g class="node db"><rect x="490" y="475" width="180" height="60" rx="12"/><text x="580" y="501">Redis</text><text class="sub" x="580" y="520">cache · results</text></g>
+      <g class="node db"><rect x="705" y="475" width="180" height="60" rx="12"/><text x="795" y="501">ClickHouse</text><text class="sub" x="795" y="520">analytics</text></g>
+
+      <!-- observability -->
+      <g class="node obs"><rect x="935" y="290" width="150" height="150" rx="12"/>
+        <text x="1010" y="314">Observability</text>
+        <text class="sub" x="1010" y="334">Prometheus · Grafana</text>
+        <text class="sub" x="1010" y="350">Kibana</text>
+        <g fill="url(#gv)">
+          <rect x="958" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="20;50;30;44;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="400;370;390;376;400" dur="2.4s" repeatCount="indefinite"/></rect>
+          <rect x="976" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="40;18;48;26;40" dur="2.1s" repeatCount="indefinite"/><animate attributeName="y" values="380;402;372;394;380" dur="2.1s" repeatCount="indefinite"/></rect>
+          <rect x="994" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="28;46;22;50;28" dur="2.7s" repeatCount="indefinite"/><animate attributeName="y" values="392;374;398;370;392" dur="2.7s" repeatCount="indefinite"/></rect>
+          <rect x="1012" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="46;24;38;16;46" dur="2.3s" repeatCount="indefinite"/><animate attributeName="y" values="374;396;382;404;374" dur="2.3s" repeatCount="indefinite"/></rect>
+          <rect x="1030" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="18;40;30;48;18" dur="2.9s" repeatCount="indefinite"/><animate attributeName="y" values="402;380;390;372;402" dur="2.9s" repeatCount="indefinite"/></rect>
+          <rect x="1048" y="370" width="10" height="50" rx="2"><animate attributeName="height" values="34;50;20;36;34" dur="2.5s" repeatCount="indefinite"/><animate attributeName="y" values="386;370;400;384;386" dur="2.5s" repeatCount="indefinite"/></rect>
+        </g>
+      </g>
+    </svg>
+    </div>
+    <div class="pipe-cap">
+      <span><b>3 services</b> from scratch in 1 year</span>
+      <span><b>60s → 1s</b> on a critical endpoint</span>
+      <span><b>Python ↔ Java</b> via RabbitMQ</span>
+      <span><b>−30%</b> critical prod bugs</span>
+      <span><b>Load-tested</b> releases for peak demand</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <div class="eyebrow mono">// ai development</div>
+  <h2 class="reveal">Python engineer, <span class="grad">AI-augmented</span></h2>
+  <div class="ai-grid">
+    <div class="orbit reveal">
+      <div class="ring r2">
+        <span class="chip" style="left:50%;top:0">🤗 Hugging Face</span>
+        <span class="chip" style="left:100%;top:50%">Ollama</span>
+        <span class="chip" style="left:50%;top:100%">Codex</span>
+        <span class="chip" style="left:0;top:50%">Claude Code</span>
+      </div>
+      <div class="ring r1">
+        <span class="chip" style="left:85%;top:15%">FastAPI</span>
+        <span class="chip" style="left:15%;top:85%">Pandas</span>
+        <span class="chip" style="left:15%;top:15%">NumPy</span>
+        <span class="chip" style="left:85%;top:85%">asyncio</span>
+      </div>
+      <div class="core">AI</div>
+    </div>
+    <div class="ai-list">
+      <div class="ai-item reveal"><h3>🤖 AI-assisted engineering</h3><p>Daily use of Claude Code and Codex for research, coding, debugging, refactoring and documentation — with every output reviewed against quality and project requirements.</p></div>
+      <div class="ai-item reveal"><h3>🧠 Local LLMs</h3><p>Running and integrating open models via Ollama and Hugging Face for private, cost-efficient inference inside Python services.</p></div>
+      <div class="ai-item reveal"><h3>📊 Data for AI</h3><p>Large-scale data collection, cleaning and analysis with NumPy, Pandas, Matplotlib and Plotly — the foundation every model needs.</p></div>
+      <div class="ai-item reveal"><h3>⚡ Production-ready AI backends</h3><p>Async FastAPI services, queues and background workers that put models behind reliable, observable APIs.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow mono">// stack</div>
+    <h2 class="reveal">Technical <span class="grad">toolkit</span></h2>
+  </div>
+  <div class="marquees" id="marquees"></div>
+  <div class="wrap">
+    <p class="also reveal"><span class="mono">also:</span> DRF · asyncio · aiohttp · Alembic · Django ORM · WebSocket · OAuth2 · TLS/SSL · Protobuf · Factory Boy · Faker · Locust · Uvicorn · CI/CD · web scraping · full-text search</p>
+  </div>
+</section>
+
+<section id="exp"><div class="wrap">
+  <div class="eyebrow mono">// experience</div>
+  <h2 class="reveal">Career <span class="grad">timeline</span></h2>
+  <div class="tl">
+    <div class="job reveal">
+      <div class="when mono">Jan 2023 — Sep 2026</div>
+      <h3>Lead Python Developer</h3>
+      <div class="co">Digital Sector · web applications for digital agencies and businesses</div>
+      <ul>
+        <li>Designed the architecture for a major backend platform and delivered <b>3 travel-industry services</b> from scratch within one year.</li>
+        <li>Built a data-collection system processing <b>1.5M job listings per day</b> from a major job board.</li>
+        <li>Implemented complex filtering and app-wide full-text search with Elasticsearch.</li>
+        <li>Cut a critical endpoint's response time by <b>~98% (60s → 1s)</b> through query profiling and request-handling rework.</li>
+        <li>Connected Python and Java services through RabbitMQ; offloaded peak load to Celery workers.</li>
+        <li>Reduced critical production bugs by <b>30%</b> with 100+ code reviews and shared quality standards.</li>
+        <li>Grew the Python team <b>from 7 to 15 engineers</b>; ran 100+ technical interviews.</li>
+        <li>Accelerated delivery with AI tools (Claude Code, Codex) while validating every output.</li>
+      </ul>
+      <div class="tags"><i>Python</i><i>Django</i><i>FastAPI</i><i>Elasticsearch</i><i>Celery</i><i>RabbitMQ</i><i>Kafka</i><i>PostgreSQL</i><i>Docker</i><i>Kubernetes</i></div>
+    </div>
+    <div class="job reveal">
+      <div class="when mono">Mar 2022 — Jan 2023</div>
+      <h3>Python Developer</h3>
+      <div class="co">Freelance · parsers and cryptocurrency projects</div>
+      <ul>
+        <li>Built crypto trading bots with exchange API integrations, order management and monitoring.</li>
+        <li>Delivered Django and FastAPI backends for multiple clients — models, REST APIs, deployment, logging.</li>
+        <li>Automated client operations with Telegram bots, API integrations and data-collection scripts.</li>
+      </ul>
+      <div class="tags"><i>Python</i><i>Django</i><i>FastAPI</i><i>PostgreSQL</i><i>Docker</i></div>
+    </div>
+    <div class="job reveal">
+      <div class="when mono">Jun 2018 — Mar 2022</div>
+      <h3>Full-Stack Developer</h3>
+      <div class="co">SC Telecom, Cyprus · secure worldwide calling services</div>
+      <ul>
+        <li>Built a subscriber self-service portal for tariffs, balances and transaction history.</li>
+        <li>Integrated cryptocurrency payment acceptance via third-party providers and wallets.</li>
+        <li>Transitioned into Python backend engineering through systematic self-study.</li>
+      </ul>
+      <div class="tags"><i>Node.js</i><i>JavaScript</i><i>AngularJS</i><i>Vue.js</i><i>Express.js</i></div>
+    </div>
+    <div class="job reveal">
+      <div class="when mono">2011 — 2018</div>
+      <h3>Full-Stack Developer</h3>
+      <div class="co">Freelance · web portals and traffic-arbitrage projects</div>
+      <ul><li>Delivered full-stack web projects for multiple clients.</li></ul>
+      <div class="tags"><i>JavaScript</i><i>Node.js</i><i>React</i><i>HTML/CSS</i></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact-box reveal">
+    <div class="eyebrow mono">// let's talk</div>
+    <h2 style="margin-bottom:14px">Let's build something <span class="grad">that scales</span></h2>
+    <p>Open to remote work and international relocation. Available to start within one week. English B1 · Russian native.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:busisanmon@gmail.com">✉ Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ai-python-developer/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost gh" href="https://github.com/AleksandrProj" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="btn ghost" href="https://t.me/AleksandrMalyukov" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap mono">© <span id="yr"></span> Aleksandr Malyukov · built with Python-grade care</div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// typed roles
+const roles = ['Lead Python Developer', 'AI-augmented Engineer', 'Backend Architect', 'High-load Data Pipelines'];
+const typed = document.getElementById('typed');
+let ri = 0, ci = 0, del = false;
+(function type() {
+  const w = roles[ri];
+  typed.textContent = w.slice(0, ci += del ? -1 : 1);
+  let t = del ? 40 : 80;
+  if (!del && ci === w.length) { del = true; t = 1800; }
+  else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; t = 300; }
+  setTimeout(type, t);
+})();
+
+// terminal code typing
+const code = [
+  ['c', '# 1.5M records/day → searchable in seconds\n'],
+  ['k', 'from '], ['', 'fastapi '], ['k', 'import '], ['', 'FastAPI\n'],
+  ['k', 'from '], ['', 'tasks '], ['k', 'import '], ['', 'ingest, es\n\n'],
+  ['', 'app = '], ['f', 'FastAPI'], ['', '()\n\n'],
+  ['k', '@'], ['f', 'app.post'], ['', '('], ['s', '"/jobs/batch"'], ['', ')\n'],
+  ['k', 'async def '], ['f', 'enqueue'], ['', '(batch: list[Job]):\n'],
+  ['', '    ingest.'], ['f', 'delay'], ['', '([j.'], ['f', 'dict'], ['', '() '], ['k', 'for '], ['', 'j '], ['k', 'in '], ['', 'batch])\n'],
+  ['', '    '], ['k', 'return '], ['', '{'], ['s', '"queued"'], ['', ': '], ['f', 'len'], ['', '(batch)}\n\n'],
+  ['k', '@'], ['f', 'app.get'], ['', '('], ['s', '"/search"'], ['', ')\n'],
+  ['k', 'async def '], ['f', 'search'], ['', '(q: str):\n'],
+  ['', '    '], ['k', 'return await '], ['', 'es.'], ['f', 'search'], ['', '(q, size='], ['n', '20'], ['', ')\n\n'],
+  ['c', '# latency: 60s → 1s  ✓ (-98%)'],
+];
+const box = document.getElementById('code');
+async function typeCode() {
+  while (true) {
+    box.innerHTML = '';
+    for (const [cls, txt] of code) {
+      const span = document.createElement('span');
+      if (cls) span.className = cls;
+      box.appendChild(span);
+      for (const ch of txt) { span.textContent += ch; if (!reduce) await new Promise(r => setTimeout(r, 18)); }
+    }
+    await new Promise(r => setTimeout(r, 4000));
+    if (reduce) break;
+  }
+}
+typeCode();
+
+// neural network background
+const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+let pts = [], W, H;
+function resize() {
+  W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio;
+  const n = Math.min(90, Math.floor(cv.offsetWidth * cv.offsetHeight / 14000));
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
+}
+const mouse = { x: -1e4, y: -1e4 };
+addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * devicePixelRatio; mouse.y = (e.clientY - r.top) * devicePixelRatio; });
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  const D = 140 * devicePixelRatio;
+  for (const p of pts) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    for (let j = i + 1; j < pts.length; j++) {
+      const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < D) { ctx.strokeStyle = `rgba(139,154,248,${(1 - d / D) * .35})`; ctx.lineWidth = devicePixelRatio; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+    if (dm < D * 1.4) { ctx.strokeStyle = `rgba(250,204,21,${(1 - dm / (D * 1.4)) * .6})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    ctx.fillStyle = i % 5 ? '#60a5fa' : '#facc15';
+    ctx.beginPath(); ctx.arc(a.x, a.y, 2 * devicePixelRatio, 0, 7); ctx.fill();
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+addEventListener('resize', resize); resize(); draw();
+
+// tech marquees
+const DV = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
+const SI = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/';
+const rows = [
+  [['Python','python/python-original','language'],['Django','django/django-plain','DRF · ORM',1],['FastAPI','fastapi/fastapi-original','async APIs'],['Wagtail','~wagtail:#43B1B0','CMS'],['SQLAlchemy','sqlalchemy/sqlalchemy-original','ORM',2],['Celery','~celery:#37814A','task queue'],['gRPC','grpc/grpc-original','protobuf'],['OpenAPI','~swagger:#85EA2D','REST docs'],['JWT','~jsonwebtokens:#d63aff','OAuth2 · auth'],['Pytest','pytest/pytest-original','testing'],['Ruff','~ruff:#D7FF64','linting'],['Go','go/go-original','learning']],
+  [['PostgreSQL','postgresql/postgresql-original','OLTP'],['MySQL','mysql/mysql-original','SQL',2],['ClickHouse','~clickhouse:#FFCC01','OLAP'],['Redis','redis/redis-original','cache'],['Elasticsearch','elasticsearch/elasticsearch-original','full-text search'],['RabbitMQ','rabbitmq/rabbitmq-original','messaging'],['Kafka','apachekafka/apachekafka-original','event stream',1],['Kibana','kibana/kibana-original','logs'],['Prometheus','prometheus/prometheus-original','metrics'],['Grafana','grafana/grafana-original','dashboards']],
+  [['Docker','docker/docker-original','containers'],['Kubernetes','kubernetes/kubernetes-original','orchestration'],['Nginx','nginx/nginx-original','proxy',2],['Gunicorn','~gunicorn:#499848','WSGI'],['Linux','linux/linux-original','servers'],['Git','git/git-original','VCS'],['GitLab','gitlab/gitlab-original','CI/CD'],['GitHub','github/github-original','code',1],['GitHub Actions','githubactions/githubactions-original','pipelines']],
+  [['Claude Code','~claude:#D97757','AI coding'],['Codex','~openai:#ffffff','AI coding'],['Ollama','~ollama:#ffffff','local LLMs'],['Hugging Face','~huggingface:#FFD21E','models'],['NumPy','numpy/numpy-original','data'],['Pandas','pandas/pandas-original','data'],['Matplotlib','matplotlib/matplotlib-original','viz'],['Plotly','plotly/plotly-original','viz'],['JavaScript','javascript/javascript-original','language'],['TypeScript','typescript/typescript-original','language'],['Node.js','nodejs/nodejs-original','runtime'],['React','react/react-original','UI'],['Next.js','nextjs/nextjs-original','SSR',1]],
+];
+const icon = ([n, src, , inv]) => {
+  if (src[0] !== '~') return `<img src="${DV}${src}.svg" alt="" loading="lazy"${inv ? ` class="${inv === 2 ? 'lift' : 'inv'}"` : ''}>`;
+  const [slug, c] = src.slice(1).split(':');
+  return `<span class="mk" style="--u:url(${SI}${slug}.svg);--c:${c}"></span>`;
+};
+document.getElementById('marquees').innerHTML = rows.map((r, i) => {
+  let items = r; while (items.length * 190 < 2200) items = items.concat(r);
+  const html = items.map(t => `<div class="tech"><span class="ic">${icon(t)}</span><span>${t[0]}<small>${t[2]}</small></span></div>`).join('');
+  return `<div class="mq${i % 2 ? ' rev' : ''}" aria-label="${r.map(t => t[0]).join(', ')}"><div class="mq-track" style="--dur:${items.length * 3.2}s">${html}${html}</div></div>`;
+}).join('');
+
+// scroll reveal + counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll?.('[data-to]').forEach(count);
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+function count(el) {
+  const to = +el.dataset.to, dec = String(to).includes('.') ? 1 : 0, t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / 1600), v = to * (1 - Math.pow(1 - k, 3));
+    el.textContent = (el.dataset.pre || '') + v.toFixed(dec) + (el.dataset.suf || '');
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+</script>
+</body>
+</html>
